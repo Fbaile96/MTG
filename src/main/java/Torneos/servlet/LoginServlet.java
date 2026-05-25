@@ -1,23 +1,53 @@
 package Torneos.servlet;
 
-import java.io.*;
-import java.sql.*;
-import javax.servlet.*;
+
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
 import Torneos.Database.Database;
 import Torneos.DAO.PlayerDAO;
 import Torneos.Objetos.Player;
 
+
+
+
+import javax.servlet.ServletException;
+import java.io.IOException;
+import java.sql.SQLException;
+
+/**
+ * Servlet que gestiona el inicio de sesión de los jugadores.
+ * <p>
+ * Procesa las credenciales enviadas por el formulario de login,
+ * verifica su validez contra la base de datos y crea la sesión
+ * del usuario si son correctas.
+ * </p>
+ *
+ * @author Fbaile96
+ * @version 1.0
+ * @since 1.0
+ */
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    /**
+     * Procesa la petición POST del formulario de login.
+     * <p>
+     * Valida las credenciales del jugador y redirige al dashboard
+     * si son correctas, o muestra un mensaje de error si no lo son.
+     * </p>
+     *
+     * @param request  Objeto {@link HttpServletRequest} con los datos del formulario.
+     * @param response Objeto {@link HttpServletResponse} para la respuesta HTTP.
+     * @throws ServletException si ocurre un error en el procesamiento del servlet.
+     * @throws IOException      si ocurre un error de entrada/salida.
+     */
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
         String nickname = request.getParameter("nickname");
         String password = request.getParameter("password");
         String mensaje = "";
 
-        // Verificar que los parámetros no sean nulos o vacíos
         if (nickname == null || nickname.isEmpty() || password == null || password.isEmpty()) {
             mensaje = "Por favor, ingresa tanto el nombre de usuario como la contraseña.";
             request.setAttribute("mensaje", mensaje);
@@ -36,7 +66,6 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        // Crear instancia de PlayerDAO y buscar al jugador por nickname
         PlayerDAO playerDAO = new PlayerDAO(database.getConexion());
         Player player = null;
         try {
@@ -49,15 +78,12 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        // Verificar si el jugador existe y si la contraseña es correcta
         if (player != null && player.verificarPassword(password)) {
-            // Inicio de sesión exitoso
             HttpSession session = request.getSession();
             session.setAttribute("player", player);
             session.setAttribute("isAdmin", player.isAdministrador());
             response.sendRedirect("dashboard.jsp");
         } else {
-            // Inicio de sesión fallido
             mensaje = "Nombre de usuario o contraseña incorrectos.";
             request.setAttribute("mensaje", mensaje);
             request.getRequestDispatcher("login.jsp").forward(request, response);

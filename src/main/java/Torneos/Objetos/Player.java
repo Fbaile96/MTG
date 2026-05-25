@@ -18,7 +18,8 @@ import java.util.Date;
  * @since 1.0
  */
 @Data
-public class Player {
+public class Player implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
 
     /** Identificador único del jugador en la base de datos. */
     private int id;

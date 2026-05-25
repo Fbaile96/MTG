@@ -7,12 +7,10 @@
   String mensaje = "";
   Ubicacion ubicacion = null;
 
-  // Conexión a la base de datos
   Database database = new Database();
   database.connect();
   UbicacionDAO ubicacionDao = new UbicacionDAO(database.getConexion());
 
-  // Si es un POST, se actualiza la ubicación
   if ("POST".equalsIgnoreCase(request.getMethod())) {
     int id = Integer.parseInt(request.getParameter("id"));
     String nombre = request.getParameter("nombre");
@@ -26,12 +24,10 @@
     ubicacionDao.actualizar(ubicacion);
     mensaje = "Ubicación actualizada correctamente.";
   } else {
-    // Si es GET, se obtiene la ubicación para editar
     int id = Integer.parseInt(request.getParameter("id"));
     ubicacion = ubicacionDao.getById(id);
   }
 
-  // Cerrar la conexión
   database.disconect();
 %>
 
@@ -55,33 +51,33 @@
     <input type="hidden" name="id" value="<%= ubicacion.getId() %>">
 
     <div class="mb-3">
-      <label class="form-label">Nombre</label>
-      <input type="text" class="form-control" name="nombre" value="<%= ubicacion.getNombre() %>" required>
+      <label for="nombre" class="form-label">Nombre</label>
+      <input type="text" id="nombre" class="form-control" name="nombre" value="<%= ubicacion.getNombre() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Dirección</label>
-      <input type="text" class="form-control" name="direccion" value="<%= ubicacion.getDireccion() %>" required>
+      <label for="direccion" class="form-label">Dirección</label>
+      <input type="text" id="direccion" class="form-control" name="direccion" value="<%= ubicacion.getDireccion() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Ciudad</label>
-      <input type="text" class="form-control" name="ciudad" value="<%= ubicacion.getCiudad() %>" required>
+      <label for="ciudad" class="form-label">Ciudad</label>
+      <input type="text" id="ciudad" class="form-control" name="ciudad" value="<%= ubicacion.getCiudad() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Código Postal</label>
-      <input type="number" class="form-control" name="codigo_postal" value="<%= ubicacion.getCodigoPostal() %>" required>
+      <label for="codigo_postal" class="form-label">Código Postal</label>
+      <input type="number" id="codigo_postal" class="form-control" name="codigo_postal" value="<%= ubicacion.getCodigoPostal() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Precio de Alquiler</label>
-      <input type="number" step="0.01" class="form-control" name="precio_alquiler" value="<%= ubicacion.getPrecioAlquiler() %>" required>
+      <label for="precio_alquiler" class="form-label">Precio de Alquiler</label>
+      <input type="number" id="precio_alquiler" step="0.01" class="form-control" name="precio_alquiler" value="<%= ubicacion.getPrecioAlquiler() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">¿Es tienda?</label>
-      <select class="form-control" name="es_tienda">
+      <label for="es_tienda" class="form-label">¿Es tienda?</label>
+      <select id="es_tienda" class="form-control" name="es_tienda">
         <option value="true" <%= ubicacion.isEsTienda() ? "selected" : "" %>>Sí</option>
         <option value="false" <%= !ubicacion.isEsTienda() ? "selected" : "" %>>No</option>
       </select>
