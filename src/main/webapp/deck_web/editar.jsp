@@ -51,33 +51,33 @@
         <input type="hidden" name="id" value="<%= deck.getId() %>">
 
         <div class="mb-3">
-            <label class="form-label">Nombre</label>
-            <input type="text" class="form-control" name="nombre" value="<%= deck.getNombre() %>" required>
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" id="nombre" class="form-control" name="nombre" value="<%= deck.getNombre() %>" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Contenido</label>
-            <textarea class="form-control" name="contenido" rows="4" required><%= deck.getContenido() %></textarea>
+            <label for="contenido" class="form-label">Contenido</label>
+            <textarea id="contenido" class="form-control" name="contenido" rows="4" required><%= deck.getContenido() %></textarea>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Cartas Totales</label>
-            <input type="number" class="form-control" name="cartasTotales" value="<%= deck.getCartasTotales() %>" required>
+            <label for="cartasTotales" class="form-label">Cartas Totales</label>
+            <input type="number" id="cartasTotales" class="form-control" name="cartasTotales" value="<%= deck.getCartasTotales() %>" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Porcentaje Tierras</label>
-            <input type="number" class="form-control" name="porcentajeTierras" value="<%= deck.getPorcentajeTierras() %>" required>
+            <label for="porcentajeTierras" class="form-label">Porcentaje Tierras</label>
+            <input type="number" id="porcentajeTierras" class="form-control" name="porcentajeTierras" value="<%= deck.getPorcentajeTierras() %>" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Fecha de Envío</label>
-            <input type="date" class="form-control" name="fechaEnvio" value="<%= deck.getFechaEnvio() %>" required>
+            <label for="fechaEnvio" class="form-label">Fecha de Envío</label>
+            <input type="date" id="fechaEnvio" class="form-control" name="fechaEnvio" value="<%= deck.getFechaEnvio() %>" required>
         </div>
 
         <div class="form-check mb-3">
-            <input class="form-check-input" type="checkbox" name="valido" <%= deck.isValido() ? "checked" : "" %>>
-            <label class="form-check-label">Válido</label>
+            <input class="form-check-input" type="checkbox" id="valido" name="valido" <%= deck.isValido() ? "checked" : "" %>>
+            <label for="valido" class="form-check-label">Válido</label>
         </div>
 
         <button type="submit" class="btn btn-primary">Guardar Cambios</button>

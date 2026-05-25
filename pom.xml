@@ -78,8 +78,6 @@
                     <url>http://localhost:8082/manager/text</url>
                     <server>tomcat9</server>
                     <path>/MTG</path>
-                    <username>tomcat</username>
-                    <password>tomcat</password>
                 </configuration>
             </plugin>
 

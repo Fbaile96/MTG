@@ -21,8 +21,6 @@
     String password = request.getParameter("password");
     boolean administrador = request.getParameter("administrador") != null;
 
-
-
     Player = new Player(id, nombre, email, nickname, puntosRanking, activo, password, administrador);
     PlayerDao.actualizar(Player);
     mensaje = "Jugador actualizado correctamente.";
@@ -54,23 +52,23 @@
     <input type="hidden" name="id" value="<%= Player.getId() %>">
 
     <div class="mb-3">
-      <label class="form-label">Nombre</label>
-      <input type="text" class="form-control" name="nombre" value="<%= Player.getNombre() %>" required>
+      <label for="nombre" class="form-label">Nombre</label>
+      <input type="text" id="nombre" class="form-control" name="nombre" value="<%= Player.getNombre() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Email</label>
-      <input type="email" class="form-control" name="email" value="<%= Player.getEmail() %>" required>
+      <label for="email" class="form-label">Email</label>
+      <input type="email" id="email" class="form-control" name="email" value="<%= Player.getEmail() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Nickname</label>
-      <input type="text" class="form-control" name="nickname" value="<%= Player.getNickname() %>" required>
+      <label for="nickname" class="form-label">Nickname</label>
+      <input type="text" id="nickname" class="form-control" name="nickname" value="<%= Player.getNickname() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Puntos Ranking</label>
-      <input type="number" class="form-control" name="puntosRanking" value="<%= Player.getPuntosRanking() %>" required>
+      <label for="puntosRanking" class="form-label">Puntos Ranking</label>
+      <input type="number" id="puntosRanking" class="form-control" name="puntosRanking" value="<%= Player.getPuntosRanking() %>" required>
     </div>
 
     <div class="form-check mb-3">

@@ -12,7 +12,6 @@
   String mensaje = "";
   Tournament torneo = null;
 
-// Conexión a la base de datos
   Database database = new Database();
   database.connect();
   TournamentDAO torneoDAO = new TournamentDAO(database.getConexion());
@@ -80,43 +79,43 @@
     <input type="hidden" name="id" value="<%= torneo.getId() %>">
 
     <div class="mb-3">
-      <label class="form-label">Nombre</label>
-      <input type="text" class="form-control" name="nombre" value="<%= torneo.getNombre() %>" required>
+      <label for="nombre" class="form-label">Nombre</label>
+      <input type="text" id="nombre" class="form-control" name="nombre" value="<%= torneo.getNombre() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Formato</label>
-      <input type="text" class="form-control" name="formato" value="<%= torneo.getFormato() %>" required>
+      <label for="formato" class="form-label">Formato</label>
+      <input type="text" id="formato" class="form-control" name="formato" value="<%= torneo.getFormato() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Fecha de Inicio</label>
-      <input type="date" class="form-control" name="fechaInicio" value="<%= torneo.getFechaInicio() %>" required>
+      <label for="fechaInicio" class="form-label">Fecha de Inicio</label>
+      <input type="date" id="fechaInicio" class="form-control" name="fechaInicio" value="<%= torneo.getFechaInicio() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Fecha de Fin</label>
-      <input type="date" class="form-control" name="fechaFin" value="<%= torneo.getFechaFin() %>" required>
+      <label for="fechaFin" class="form-label">Fecha de Fin</label>
+      <input type="date" id="fechaFin" class="form-control" name="fechaFin" value="<%= torneo.getFechaFin() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Premio (€)</label>
-      <input type="number" step="0.01" class="form-control" name="premio" value="<%= torneo.getPremio() %>" required>
+      <label for="premio" class="form-label">Premio (€)</label>
+      <input type="number" id="premio" step="0.01" class="form-control" name="premio" value="<%= torneo.getPremio() %>" required>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Máximo de Jugadores</label>
-      <input type="number" class="form-control" name="maxJugadores" value="<%= torneo.getMaxJugadores() %>" required>
+      <label for="maxJugadores" class="form-label">Máximo de Jugadores</label>
+      <input type="number" id="maxJugadores" class="form-control" name="maxJugadores" value="<%= torneo.getMaxJugadores() %>" required>
     </div>
 
     <div class="form-check mb-3">
-      <input class="form-check-input" type="checkbox" name="invitacion" <%= torneo.isInvitacion() ? "checked" : "" %>>
-      <label class="form-check-label">Torneo por invitación</label>
+      <input class="form-check-input" type="checkbox" id="invitacion" name="invitacion" <%= torneo.isInvitacion() ? "checked" : "" %>>
+      <label for="invitacion" class="form-check-label">Torneo por invitación</label>
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Ubicación</label>
-      <select class="form-select" name="ubicacion_id" required>
+      <label for="ubicacion_id" class="form-label">Ubicación</label>
+      <select id="ubicacion_id" class="form-select" name="ubicacion_id" required>
         <% for (Ubicacion u : ubicaciones) { %>
         <option value="<%= u.getId() %>" <%= (u.getId() == torneo.getUbicacion_id()) ? "selected" : "" %>>
           <%= u.getNombre() %>
